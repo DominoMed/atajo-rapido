@@ -2,8 +2,14 @@
 (() => {
 globalThis.__atajosCleanup?.();
 
+// En Windows con Bloq Num activo, Shift+teclado num\u00e9rico suelta Shift y env\u00eda teclas de navegaci\u00f3n.
+const numpadNav = new Set(["Insert", "End", "ArrowDown", "PageDown", "ArrowLeft",
+  "Clear", "ArrowRight", "Home", "ArrowUp", "PageUp", "Unidentified"]);
+
 function shortcut(event) {
-  return [event.ctrlKey && "Ctrl", event.altKey && "Alt", event.shiftKey && "Shift",
+  const numpadShift = /^Numpad\d$/.test(event.code) && event.getModifierState?.("NumLock")
+    && numpadNav.has(event.key);
+  return [event.ctrlKey && "Ctrl", event.altKey && "Alt", (event.shiftKey || numpadShift) && "Shift",
     event.metaKey && "Meta", event.code].filter(Boolean).join("+");
 }
 
@@ -231,7 +237,10 @@ function onKeydown(event) {
     if (capture >= 0) panel.captureShortcut(event);
     return;
   }
-  const slot = slots.find(({ key, value }) => value && key === shortcut(event));
+  const pressed = shortcut(event);
+  const alt = /Numpad\d$/.test(pressed) ? pressed.replace(/Numpad(\d)$/, "Digit$1") : null;
+  const slot = slots.find(({ key, value }) => value && key === pressed)
+    || (alt && slots.find(({ key, value }) => value && key === alt));
   if (!slot) return;
   const field = path[0];
   const input = field instanceof HTMLInputElement && ["text", "search", "tel", "number", "url"].includes(field.type);
