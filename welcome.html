@@ -2,25 +2,49 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Atajos de números — Antes de empezar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atajo Rápido · Configuración inicial</title>
 <link rel="icon" href="icons/icon32.png">
 <style>
-  body { margin: 0; background: #f3f6fb; font: 16px/1.5 system-ui, sans-serif; color: #172945; }
-  main { max-width: 680px; margin: 40px auto; padding: 0 20px; }
-  header { display: flex; align-items: center; gap: 14px; }
-  header img { width: 56px; height: 56px; }
-  h1 { margin: 0; font-size: 26px; }
-  .credit { margin: 2px 0 0; color: #5a6b85; font-size: 14px; }
-  section { background: white; border: 1px solid #adc1de; border-radius: 12px; padding: 18px 22px; margin-top: 18px; }
-  .warn { border-color: #e0a100; background: #fff8e6; }
-  h2 { margin: 0 0 8px; font-size: 18px; }
-  ol, ul { margin: 6px 0; padding-left: 22px; }
+  :root {
+    --ink: #14213d; --muted: #5b6577; --line: #dfe3ea; --brand: #0b2e5f;
+    --bg: #f7f8fa; --ok: #1e6b43; --bad: #a12a22;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { display: flex; align-items: center; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  header img { width: 48px; height: 48px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  h2 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+  section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: 0; }
+  .step { display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+  .num { width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff;
+    font-size: 13px; font-weight: 600; display: grid; place-items: center; margin-top: 1px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef1f5; font-weight: 600; }
+  td:first-child { width: 52%; font-weight: 500; }
+  button { font: inherit; font-size: 14px; font-weight: 500; border: 0; border-radius: 6px;
+    background: var(--brand); color: #fff; padding: 9px 16px; cursor: pointer; }
+  button:hover { background: #082348; }
+  button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .status { font-size: 14px; }
+  .status.ok { color: var(--ok); }
+  .status.no { color: var(--bad); }
+  .note { border-left: 3px solid var(--brand); background: #fff; padding: 12px 16px; margin-top: 4px; }
+  ol { margin: 0; padding-left: 20px; }
   li { margin: 4px 0; }
-  kbd { background: #eef5ff; border: 1px solid #adc1de; border-radius: 4px; padding: 1px 6px; font: 14px system-ui; }
-  button { font: inherit; border: 1px solid #164786; background: #164786; color: white; border-radius: 8px; padding: 8px 14px; cursor: pointer; margin-top: 8px; }
-  .status { margin: 8px 0 0; font-size: 14px; }
-  .ok { color: #1b6e3a; }
-  .no { color: #a3261e; }
+  kbd { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: #fff;
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  footer { margin-top: 8px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -28,44 +52,55 @@
   <header>
     <img src="icons/icon128.png" alt="">
     <div>
-      <h1>¡Atajos de números está instalado!</h1>
-      <p class="credit">Hecho por: Dr. Emilio Alvarado</p>
+      <h1>Atajo Rápido se instaló correctamente</h1>
+      <p class="sub">Complete estos pasos para empezar a usarlo.</p>
     </div>
   </header>
 
-  <section class="warn">
-    <h2>⚠️ Importante: activa estos permisos</h2>
-    <p>Para que los atajos funcionen en todas partes, abre los detalles de la extensión y activa estas casillas:</p>
-    <ul>
-      <li><strong>Permitir en modo incógnito</strong> (o <em>Permitir en ventanas privadas</em>): para usarla en ventanas privadas.</li>
-      <li><strong>Permitir el acceso a los resultados de la página de búsqueda</strong> (aparece en Opera y algunos navegadores): para usarla en las páginas de Google y otros buscadores.</li>
-    </ul>
-    <button id="details" type="button">Abrir los detalles de la extensión</button>
-    <p class="status" id="incognito"></p>
+  <section class="step">
+    <div class="num">1</div>
+    <div>
+      <h2>Active los permisos de la extensión</h2>
+      <p class="muted">Sin estas opciones, los atajos no funcionan en ventanas privadas ni en buscadores.</p>
+      <table>
+        <tr><th>Opción en Detalles</th><th>Para qué sirve</th></tr>
+        <tr><td>Permitir en modo incógnito <span class="muted">(o en ventanas privadas)</span></td><td>Usar los atajos en ventanas privadas.</td></tr>
+        <tr><td>Permitir el acceso a los resultados de la página de búsqueda</td><td>Usar los atajos en Google y otros buscadores. Aparece en Opera y algunos navegadores.</td></tr>
+      </table>
+      <div class="row">
+        <button id="details" type="button">Abrir detalles de la extensión</button>
+        <span class="status" id="incognito"></span>
+      </div>
+    </div>
   </section>
 
-  <section class="warn">
-    <h2>⚠️ No borres ni muevas la carpeta</h2>
-    <p>Chrome usa la carpeta que elegiste al instalar. Si la borras, la mueves o le cambias el nombre, la extensión deja de funcionar. Déjala en un lugar fijo, por ejemplo en <em>Documentos</em>.</p>
+  <section class="step">
+    <div class="num">2</div>
+    <div>
+      <h2>Fije el icono en la barra</h2>
+      <p class="muted">Abra el menú de extensiones junto a la barra de direcciones y fije <strong>Atajo Rápido</strong> para tenerlo siempre a mano.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">3</div>
+    <div>
+      <h2>Configure sus textos</h2>
+      <ol>
+        <li>En cualquier página web, haga clic en el icono de la extensión para abrir el panel.</li>
+        <li>Escriba un texto en cada fila. Los cambios se guardan automáticamente.</li>
+        <li>Sitúe el cursor en un campo de texto y pulse el atajo, por ejemplo <kbd>Shift</kbd> + <kbd>1</kbd>.</li>
+      </ol>
+      <p class="muted" style="margin-top:10px">Para cambiar un atajo, haga clic en su botón dentro del panel y pulse la nueva combinación. <kbd>Esc</kbd> cancela.</p>
+    </div>
   </section>
 
   <section>
-    <h2>Cómo empezar</h2>
-    <ol>
-      <li>Fija la extensión: pulsa la pieza de puzle 🧩 junto a la barra de direcciones y luego el alfiler 📌 de <strong>Atajos de números</strong>.</li>
-      <li>Abre una página web normal (por ejemplo google.com) y haz clic en el icono de la extensión.</li>
-      <li>Escribe tus códigos en el panel. Se guardan solos.</li>
-      <li>Haz clic en un campo de texto y pulsa el atajo, por ejemplo <kbd>Shift</kbd> + <kbd>1</kbd>.</li>
-    </ol>
-    <p>Para cambiar un atajo, pulsa su botón en el panel y luego la combinación nueva. <kbd>Esc</kbd> cancela.</p>
-  </section>
-
-  <section>
-    <h2>Si el panel no se abre</h2>
-    <ul>
-      <li>Si el icono muestra una <strong>!</strong> roja, estás en una página donde el navegador no permite extensiones (nueva pestaña, <code>chrome://</code> o la tienda de extensiones). Abre una página web normal.</li>
-      <li>Si sigue sin funcionar, pulsa el botón de recargar ↻ de la extensión en la página de extensiones.</li>
-    </ul>
+    <div class="note">
+      <p><strong>No mueva ni elimine la carpeta de la extensión.</strong> El navegador la usa directamente; si se mueve, renombra o elimina, la extensión deja de funcionar.</p>
+      <p style="margin:0" class="muted">Si el icono muestra «!», la página actual no admite extensiones (nueva pestaña, <code>chrome://</code> o tienda de extensiones). Abra una página web convencional.</p>
+    </div>
+    <footer><p style="margin-top:20px">Desarrollada por el Dr. Emilio Alvarado.</p></footer>
   </section>
 </main>
 <script src="welcome.js"></script>

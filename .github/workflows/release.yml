@@ -32,5 +32,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" atajo-rapido.zip \
-            --title "Atajos de números $GITHUB_REF_NAME" \
-            --notes "Descarga **atajo-rapido.zip**, descomprímelo y cárgalo en \`chrome://extensions\` con **Cargar extensión sin empaquetar**. Instrucciones completas en el [README](https://github.com/DominoMed/atajo-rapido#readme)."
+            --title "Atajo Rápido $GITHUB_REF_NAME" \
+            --notes "Descargue atajo-rapido.zip, descomprímalo y cárguelo desde chrome://extensions con **Cargar extensión sin empaquetar**. Consulte el [README](https://github.com/DominoMed/atajo-rapido#readme) para la instalación completa."
