@@ -14,7 +14,7 @@ Funciona en Mac y Windows. La extensión detecta tu computador y muestra los ata
 
 ## 🧩 Instalación
 
-1. Descarga el zip de arriba y **descomprímelo** (doble clic). Se crea la carpeta `atajo-rapido`. Guárdala en un lugar fijo: si la borras o la mueves, la extensión deja de funcionar.
+1. Descarga el zip de arriba y **descomprímelo** (doble clic en Mac; en Windows, clic derecho → **Extraer todo**). Se crea la carpeta `atajo-rapido` con el archivo `manifest.json` dentro. Guárdala en un lugar fijo, por ejemplo en *Documentos*: si la borras o la mueves, la extensión deja de funcionar.
 
 2. En Chrome abre el menú **⋮** → **Extensiones** → **Administrar extensiones** (o escribe `chrome://extensions` en la barra de direcciones).
 
@@ -28,11 +28,19 @@ Funciona en Mac y Windows. La extensión detecta tu computador y muestra los ata
 
    ![Cargar extensión sin empaquetar](docs/paso3.png)
 
-5. Elige la carpeta `atajo-rapido` que descomprimiste y pulsa **Seleccionar**.
+5. Elige la carpeta `atajo-rapido` que descomprimiste y pulsa **Seleccionar**. Debe ser la carpeta que tiene `manifest.json` dentro.
 
    ![Seleccionar la carpeta de la extensión](docs/paso4.png)
 
-6. Fija la extensión en la barra: pulsa el icono de la pieza de puzle 🧩 junto a la barra de direcciones y luego el alfiler 📌 de **Atajos de números**.
+6. Se abre una página de bienvenida con los avisos importantes. Léela.
+7. Fija la extensión en la barra: pulsa el icono de la pieza de puzle 🧩 junto a la barra de direcciones y luego el alfiler 📌 de **Atajos de números**.
+
+> [!WARNING]
+> **Activa los permisos de la extensión.** En la página de extensiones pulsa **Detalles** en *Atajos de números* y activa:
+> - **Permitir en modo incógnito** (o *Permitir en ventanas privadas*), para usarla en ventanas privadas.
+> - **Permitir el acceso a los resultados de la página de búsqueda** (aparece en Opera y otros navegadores), para usarla en Google y otros buscadores.
+>
+> Si no las activas, los atajos no funcionan en esas páginas.
 
 ## ⚙️ Configurar tus códigos
 
@@ -70,6 +78,8 @@ Para no chocar con Chrome, el panel rechaza (y te avisa) si eliges:
 
 ## ❓ Problemas frecuentes
 
+- **"Falta el archivo de manifiesto o no se puede leer":** elegiste una carpeta que no tiene `manifest.json` dentro. Pasa si el zip se descomprimió dentro de otra carpeta con el mismo nombre (`atajo-rapido › atajo-rapido`). Abre las carpetas hasta ver `manifest.json` y elige **esa** carpeta. Desde la versión 2.5.0 el zip ya no crea la carpeta duplicada.
+- **Los atajos no funcionan en Google o en ventanas privadas:** activa los permisos del aviso de instalación (**Detalles** → *Permitir en modo incógnito* y *Permitir el acceso a los resultados de la página de búsqueda*).
 - **El panel no se abre y el icono muestra una "!" roja:** estás en una página donde Chrome no permite extensiones (`chrome://`, nueva pestaña o Chrome Web Store). Abre una página web normal.
 - **Actualicé la extensión y no funciona:** en `chrome://extensions` pulsa el botón de recargar ↻ de la extensión.
 - **Para actualizar a una versión nueva:** descarga el zip nuevo, reemplaza el contenido de tu carpeta `atajo-rapido` y pulsa recargar ↻ en `chrome://extensions`. Tus códigos se conservan.

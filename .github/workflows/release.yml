@@ -23,9 +23,9 @@ jobs:
 
       - name: Armar el zip de la extensión
         run: |
-          mkdir atajo-rapido
-          cp -r manifest.json background.js content.js icons atajo-rapido/
-          zip -r atajo-rapido.zip atajo-rapido
+          # Archivos en la raíz del zip (sin carpeta interna): al descomprimir en Windows o Mac
+          # queda una sola carpeta "atajo-rapido" con manifest.json dentro.
+          zip -r atajo-rapido.zip manifest.json background.js content.js welcome.html welcome.js icons
 
       - name: Publicar el release
         env:

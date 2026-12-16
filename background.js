@@ -5,7 +5,9 @@ async function inject(tabId) {
 }
 
 // Al instalar o recargar la extensi\u00f3n, conecta las pesta\u00f1as ya abiertas sin tener que recargarlas.
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  // En la primera instalaci\u00f3n se abre la p\u00e1gina con los avisos importantes.
+  if (reason === "install") chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
   const tabs = await chrome.tabs.query({ url: ["http://*/*", "https://*/*"] });
   await Promise.all(tabs.map((tab) => inject(tab.id).catch(() => {})));
 });

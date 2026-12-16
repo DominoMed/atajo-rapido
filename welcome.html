@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Atajos de números — Antes de empezar</title>
+<link rel="icon" href="icons/icon32.png">
+<style>
+  body { margin: 0; background: #f3f6fb; font: 16px/1.5 system-ui, sans-serif; color: #172945; }
+  main { max-width: 680px; margin: 40px auto; padding: 0 20px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  header img { width: 56px; height: 56px; }
+  h1 { margin: 0; font-size: 26px; }
+  .credit { margin: 2px 0 0; color: #5a6b85; font-size: 14px; }
+  section { background: white; border: 1px solid #adc1de; border-radius: 12px; padding: 18px 22px; margin-top: 18px; }
+  .warn { border-color: #e0a100; background: #fff8e6; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  ol, ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  kbd { background: #eef5ff; border: 1px solid #adc1de; border-radius: 4px; padding: 1px 6px; font: 14px system-ui; }
+  button { font: inherit; border: 1px solid #164786; background: #164786; color: white; border-radius: 8px; padding: 8px 14px; cursor: pointer; margin-top: 8px; }
+  .status { margin: 8px 0 0; font-size: 14px; }
+  .ok { color: #1b6e3a; }
+  .no { color: #a3261e; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <h1>¡Atajos de números está instalado!</h1>
+      <p class="credit">Hecho por: Dr. Emilio Alvarado</p>
+    </div>
+  </header>
+
+  <section class="warn">
+    <h2>⚠️ Importante: activa estos permisos</h2>
+    <p>Para que los atajos funcionen en todas partes, abre los detalles de la extensión y activa estas casillas:</p>
+    <ul>
+      <li><strong>Permitir en modo incógnito</strong> (o <em>Permitir en ventanas privadas</em>): para usarla en ventanas privadas.</li>
+      <li><strong>Permitir el acceso a los resultados de la página de búsqueda</strong> (aparece en Opera y algunos navegadores): para usarla en las páginas de Google y otros buscadores.</li>
+    </ul>
+    <button id="details" type="button">Abrir los detalles de la extensión</button>
+    <p class="status" id="incognito"></p>
+  </section>
+
+  <section class="warn">
+    <h2>⚠️ No borres ni muevas la carpeta</h2>
+    <p>Chrome usa la carpeta que elegiste al instalar. Si la borras, la mueves o le cambias el nombre, la extensión deja de funcionar. Déjala en un lugar fijo, por ejemplo en <em>Documentos</em>.</p>
+  </section>
+
+  <section>
+    <h2>Cómo empezar</h2>
+    <ol>
+      <li>Fija la extensión: pulsa la pieza de puzle 🧩 junto a la barra de direcciones y luego el alfiler 📌 de <strong>Atajos de números</strong>.</li>
+      <li>Abre una página web normal (por ejemplo google.com) y haz clic en el icono de la extensión.</li>
+      <li>Escribe tus códigos en el panel. Se guardan solos.</li>
+      <li>Haz clic en un campo de texto y pulsa el atajo, por ejemplo <kbd>Shift</kbd> + <kbd>1</kbd>.</li>
+    </ol>
+    <p>Para cambiar un atajo, pulsa su botón en el panel y luego la combinación nueva. <kbd>Esc</kbd> cancela.</p>
+  </section>
+
+  <section>
+    <h2>Si el panel no se abre</h2>
+    <ul>
+      <li>Si el icono muestra una <strong>!</strong> roja, estás en una página donde el navegador no permite extensiones (nueva pestaña, <code>chrome://</code> o la tienda de extensiones). Abre una página web normal.</li>
+      <li>Si sigue sin funcionar, pulsa el botón de recargar ↻ de la extensión en la página de extensiones.</li>
+    </ul>
+  </section>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>
